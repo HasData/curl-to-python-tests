@@ -1,5 +1,9 @@
 # Copy-as-cURL Round Trip Tests
 
+Published by HasData, the company behind the [Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=curl-to-python-tests).
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=curl-to-python-tests) | [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=curl-to-python-tests)
+
 ![HasData, the company that ran the study](banner.png)
 
 What survives the trip from DevTools "Copy as cURL" to Python. The harness captures a real navigation request per site, then replays it four ways, the copied `curl` command itself, the `requests` code curlconverter produces from it, the same headers through `curl_cffi` with Chrome impersonation, and a bare `requests.get()` as the control. The findings back [our curl in Python guide](https://hasdata.com/blog/curl-in-python?utm_source=github&utm_medium=syndication&utm_campaign=curl-in-python&utm_content=curl-to-python-tests-readme).
