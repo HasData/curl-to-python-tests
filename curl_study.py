@@ -11,7 +11,7 @@ import json, re, subprocess, sys, time, pathlib, shlex
 import requests
 from curl_cffi import requests as cffi_requests
 from playwright.sync_api import sync_playwright
-from survey import SITES, robots_ok
+from sites import SITES, robots_ok
 
 HERE = pathlib.Path(__file__).parent
 CMDS = HERE / "commands"
@@ -78,7 +78,7 @@ def run_curl(url, headers, body_path):
 
 
 def convert(cmd_text):
-    r = subprocess.run(["node", "-e", "const c=require('curlconverter');process.stdout.write(c.toPython(require('fs').readFileSync(0,'utf8')))"],
+    r = subprocess.run(["node", "--input-type=module", "-e", "import {toPython} from 'curlconverter';import {readFileSync} from 'fs';process.stdout.write(toPython(readFileSync(0,'utf8')))"],
                        input=cmd_text, capture_output=True, text=True, timeout=60, cwd=HERE)
     return r.stdout, r.stderr.strip()[:200]
 

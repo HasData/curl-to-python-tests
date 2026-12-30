@@ -41,20 +41,23 @@ The pairs are the dataset, the harness reproduces them.
 ```
 curl-to-python-tests/
 ├── curl_study.py    # capture and four-way replay harness
+├── sites.py         # the pages visited and the robots.txt check
 ├── examples/        # the five client variants from the article
 ├── commands/        # 47 captured .sh / converted .py pairs
-└── results/         # per-site JSON and the summary
+├── results/         # per-site JSON and the summary
+└── charts/          # the verdicts chart
 ```
 
 The captures come from a fresh headless context, so cookies and session tokens don't ride along.
 
 ## Running It
 
-The capture needs a browser, the replays need the two clients, and the harness needs a system `curl` on PATH.
+The capture drives Google Chrome through Playwright (`channel="chrome"`), the replays need the two clients, the harness needs a system `curl` on PATH, and the conversion runs [curlconverter](https://www.npmjs.com/package/curlconverter) on Node.js 22+. Run these from the repository folder.
 
 ```bash
 pip install requests "httpx[http2]" curl_cffi pycurl playwright
-playwright install chromium
+playwright install chrome
+npm install curlconverter
 python curl_study.py
 ```
 
